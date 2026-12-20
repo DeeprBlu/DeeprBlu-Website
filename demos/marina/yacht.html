@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yacht details | Marina Yacht Charters (concept demo)</title>
+<meta name="description" content="Specifications, rates and a sample availability calendar for a Marina charter yacht.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marina Yacht Charters, a concept demo by DeeprBlu Media">
+<meta property="og:title" content="Yacht details | Marina Yacht Charters (concept demo)">
+<meta property="og:description" content="Specifications, rates and a sample availability calendar for a Marina charter yacht.">
+<meta property="og:url" content="https://deeprblu.org/demos/marina/yacht.html">
+<meta property="og:image" content="https://deeprblu.org/demos/marina/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yacht details | Marina Yacht Charters (concept demo)">
+<meta name="twitter:description" content="Specifications, rates and a sample availability calendar for a Marina charter yacht.">
+<meta name="twitter:image" content="https://deeprblu.org/demos/marina/img/og.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/marina.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="demo-bar">
+    <div class="wrap demo-bar__in">
+      <p><strong>Concept demo<span class="hide-s"> by DeeprBlu Media</span>.</strong> <span class="demo-bar__long">Marina is a fictional business, built to show what a charter website can do.</span></p>
+      <p class="demo-bar__links"><a class="demo-bar__back" href="https://deeprblu.org/portfolio.html">Back to portfolio</a><a class="demo-bar__cta" href="https://deeprblu.org/contact.html?ref=marina-demo">Get a site like this</a></p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="brand" href="index.html" aria-label="Marina yacht charters, home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M16 3 L19.2 16 L16 29 L12.8 16 Z" fill="currentColor"/><path d="M3 16 L16 12.8 L29 16 L16 19.2 Z" fill="currentColor" fill-opacity=".5"/><path class="mark-n" d="M16 3 L19.2 16 L12.8 16 Z"/></svg><span class="brand__name">Marina</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <div class="nav__grp nav__grp--l"><a href="fleet.html">Fleet</a><a href="index.html#day">The day</a></div>
+        <div class="nav__grp nav__grp--r"><a href="contact.html">Contact</a><a class="btn btn--route" href="enquire.html">Request a charter</a></div>
+      </nav>
+    </div>
+  </header>
+</div>
+<main id="main">
+<div class="wrap" style="padding-top:28px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="fleet.html">Fleet</a> / <span id="y-crumb">Aurora</span></nav>
+  <div class="yacht" id="yacht">
+    <div class="yacht__main">
+      <div class="yacht__head">
+        <p class="yacht__type" id="y-type"></p>
+        <h1 id="y-name">Aurora</h1>
+        <p class="yacht__tag" id="y-tag"></p>
+      </div>
+      <div class="gallery">
+        <div class="gallery__main ph" id="g-main" data-file=""><img src="" alt="" width="1500" height="1000"></div>
+        <div class="gallery__thumbs" id="g-thumbs"></div>
+      </div>
+      <noscript><p>This page needs JavaScript to show the yacht details. <a href="fleet.html">Back to the fleet</a>.</p></noscript>
+    </div>
+    <aside class="side" aria-label="Rates and availability">
+      <div>
+        <dl class="rates" id="y-rates"></dl>
+        <p class="fine">Rates are per yacht, excluding VAT. Catering and drinks packages are quoted separately.</p>
+      </div>
+      <div class="avail" id="cal">
+        <h2>Check a date</h2>
+        <div class="cal__head">
+          <div class="cal__title" aria-live="polite"></div>
+          <div class="cal__nav"><button type="button" data-cal="prev" aria-label="Previous month">&#8249;</button><button type="button" data-cal="next" aria-label="Next month">&#8250;</button></div>
+        </div>
+        <div class="cal__grid"></div>
+        <p class="avail__pick" id="y-pick" aria-live="polite">Pick a free day to continue.</p>
+        <a class="btn btn--route" id="y-request" href="enquire.html" aria-disabled="true">Request this date</a>
+        <p class="fine" style="margin-top:12px">Sample availability for the demo. We sail from April to October.</p>
+      </div>
+      <a class="btn btn--line" id="y-enquire" href="enquire.html">Ask about this yacht</a>
+    </aside>
+    <div class="yacht__details">
+      <div class="prose"><h2>About this yacht</h2><p id="y-about"></p></div>
+      <div class="block"><h2>Specifications</h2><dl class="specs" id="y-specs"></dl></div>
+      <div class="block"><h2>Included in the rate</h2><ul class="tick" id="y-included"></ul></div>
+      <div class="block"><h2>Works well for</h2><ul class="tick" id="y-ideal"></ul></div>
+      <div class="block"><h2>The other yachts</h2><ul class="plain" id="y-others"></ul></div>
+    </div>
+  </div>
+</div>
+<div style="height:clamp(56px,8vw,112px)"></div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M16 3 L19.2 16 L16 29 L12.8 16 Z" fill="currentColor"/><path d="M3 16 L16 12.8 L29 16 L16 19.2 Z" fill="currentColor" fill-opacity=".5"/><path class="mark-n" d="M16 3 L19.2 16 L12.8 16 Z"/></svg><span class="brand__name">Marina</span></a>
+        <p>Skippered yacht charters in the Mediterranean and along the Atlantic coast.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="fleet.html">The fleet</a></li>
+          <li><a href="enquire.html">Request a charter</a></li>
+          <li><a href="contact.html">Contact and questions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>hello@marina-charter.example</li>
+          <li>+31 (0)20 000 0000</li>
+          <li>Muiden, the Netherlands</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__demo">Concept demo by <a href="https://deeprblu.org">DeeprBlu Media</a>. Marina is a fictional business. The yachts, prices, availability and contact details are samples, and nothing on this site is sent or stored. <a href="https://deeprblu.org/contact.html?ref=marina-demo">Want a website like this for your business?</a></p>
+  </div>
+</footer>
+<script src="js/marina.js"></script>
+</body>
+</html>

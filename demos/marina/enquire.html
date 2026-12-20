@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a charter | Marina Yacht Charters (concept demo)</title>
+<meta name="description" content="A three-step enquiry form with a live price estimate. Concept demo, nothing is sent.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marina Yacht Charters, a concept demo by DeeprBlu Media">
+<meta property="og:title" content="Request a charter | Marina Yacht Charters (concept demo)">
+<meta property="og:description" content="A three-step enquiry form with a live price estimate. Concept demo, nothing is sent.">
+<meta property="og:url" content="https://deeprblu.org/demos/marina/enquire.html">
+<meta property="og:image" content="https://deeprblu.org/demos/marina/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Request a charter | Marina Yacht Charters (concept demo)">
+<meta name="twitter:description" content="A three-step enquiry form with a live price estimate. Concept demo, nothing is sent.">
+<meta name="twitter:image" content="https://deeprblu.org/demos/marina/img/og.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/marina.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="demo-bar">
+    <div class="wrap demo-bar__in">
+      <p><strong>Concept demo<span class="hide-s"> by DeeprBlu Media</span>.</strong> <span class="demo-bar__long">Marina is a fictional business, built to show what a charter website can do.</span></p>
+      <p class="demo-bar__links"><a class="demo-bar__back" href="https://deeprblu.org/portfolio.html">Back to portfolio</a><a class="demo-bar__cta" href="https://deeprblu.org/contact.html?ref=marina-demo">Get a site like this</a></p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="brand" href="index.html" aria-label="Marina yacht charters, home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M16 3 L19.2 16 L16 29 L12.8 16 Z" fill="currentColor"/><path d="M3 16 L16 12.8 L29 16 L16 19.2 Z" fill="currentColor" fill-opacity=".5"/><path class="mark-n" d="M16 3 L19.2 16 L12.8 16 Z"/></svg><span class="brand__name">Marina</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <div class="nav__grp nav__grp--l"><a href="fleet.html">Fleet</a><a href="index.html#day">The day</a></div>
+        <div class="nav__grp nav__grp--r"><a href="contact.html">Contact</a><a class="btn btn--route" href="enquire.html">Request a charter</a></div>
+      </nav>
+    </div>
+  </header>
+</div>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Request a charter</h1>
+    <p>Three short steps. We reply within one working day with a route, a final price and a confirmed date.</p>
+  </div>
+</section>
+<section class="section section--flush">
+  <div class="wrap enq">
+    <div class="enq__main">
+      <ol class="stepper" id="stepper" aria-label="Progress">
+        <li class="is-current">Yacht and date</li>
+        <li>The occasion</li>
+        <li>Your details</li>
+      </ol>
+      <form id="enquiry-form" novalidate>
+        <section class="step" data-step="1">
+          <h2>Choose a yacht and a date</h2>
+          <p class="sub">Pick the yacht, the length of the charter and the day you have in mind.</p>
+          <fieldset class="pick" id="boat-pick"></fieldset>
+          <fieldset class="pick">
+            <legend>Length of the charter</legend>
+            <label><input type="radio" name="duration" value="half"><span class="opt"><strong>Half day</strong><span>4 hours</span></span></label>
+            <label><input type="radio" name="duration" value="full" checked><span class="opt"><strong>Full day</strong><span>8 hours</span></span></label>
+            <label><input type="radio" name="duration" value="overnight"><span class="opt"><strong>Overnight</strong><span>One night aboard</span></span></label>
+          </fieldset>
+          <div class="fields fields--2">
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+              <span class="hint">The season runs from April to October.</span>
+              <span class="err" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <input id="guests" name="guests" type="number" min="1" max="14" value="6" inputmode="numeric" required>
+              <span class="hint" id="guests-hint"></span>
+              <span class="err" role="alert"></span>
+            </div>
+          </div>
+          <div class="step__nav"><button type="button" class="btn btn--route" data-next>Continue</button></div>
+        </section>
+
+        <section class="step" data-step="2" hidden>
+          <h2>Tell us about the day</h2>
+          <p class="sub">This helps the skipper plan the route. Every question here is optional.</p>
+          <fieldset class="seg seg--gap">
+            <legend>What is the occasion?</legend>
+            <label><input type="radio" name="occasion" value="birthday"><span>Birthday or anniversary</span></label>
+            <label><input type="radio" name="occasion" value="family"><span>Family day</span></label>
+            <label><input type="radio" name="occasion" value="company"><span>Company outing</span></label>
+            <label><input type="radio" name="occasion" value="proposal"><span>Proposal or wedding party</span></label>
+            <label><input type="radio" name="occasion" value="water"><span>Simply out on the water</span></label>
+          </fieldset>
+          <div class="field" style="margin-bottom:24px">
+            <label for="dest">Where would you like to go?</label>
+            <select id="dest" name="dest">
+              <option value="">Open to suggestions</option>
+            </select>
+            <span class="hint">Not sure yet? Leave it open and we will suggest a route for your group.</span>
+          </div>
+          <fieldset class="extras">
+            <legend>Anything we should arrange?</legend>
+            <label class="check"><input type="checkbox" name="extras" value="catering"><span>Catering by a local chef</span></label>
+            <label class="check"><input type="checkbox" name="extras" value="drinks"><span>A drinks package</span></label>
+            <label class="check"><input type="checkbox" name="extras" value="photographer"><span>A photographer for an hour</span></label>
+          </fieldset>
+          <div class="step__nav"><button type="button" class="btn btn--line" data-back>Back</button><button type="button" class="btn btn--route" data-next>Continue</button></div>
+        </section>
+
+        <section class="step" data-step="3" hidden>
+          <h2>Where can we reach you?</h2>
+          <p class="sub">We use these details only to reply to this request.</p>
+          <div class="fields">
+            <div class="fields fields--2">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err" role="alert"></span></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err" role="alert"></span></div>
+            </div>
+            <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="msg">Anything else we should know?</label><textarea id="msg" name="msg"></textarea></div>
+            <div class="field"><label class="check"><input type="checkbox" name="consent"><span>I agree that Marina may contact me about this request.</span></label><span class="err" role="alert">Tick the box so we can reply to you.</span></div>
+          </div>
+          <div class="step__nav"><button type="button" class="btn btn--line" data-back>Back</button><button type="submit" class="btn btn--route">Send request</button></div>
+        </section>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <h2>Thank you, <span id="done-name"></span>. Your request is ready.</h2>
+        <p id="done-text"></p>
+        <div class="notice"><strong>This is a demo.</strong> On a live site this request goes straight to the owner's inbox and you hear back within one working day. Nothing was sent or stored here.</div>
+        <div class="btn-row"><a class="btn btn--ink" href="index.html">Back to Marina</a><a class="btn btn--line" href="https://deeprblu.org/contact.html?ref=marina-demo">Get a site like this</a></div>
+      </div>
+    </div>
+    <aside class="summary" id="summary-box" aria-label="Your request" aria-live="polite">
+      <h2>Your request</h2>
+      <dl id="sum-rows"></dl>
+      <div class="summary__est"><span>Indicative price, excluding VAT</span><strong id="sum-est"></strong></div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M16 3 L19.2 16 L16 29 L12.8 16 Z" fill="currentColor"/><path d="M3 16 L16 12.8 L29 16 L16 19.2 Z" fill="currentColor" fill-opacity=".5"/><path class="mark-n" d="M16 3 L19.2 16 L12.8 16 Z"/></svg><span class="brand__name">Marina</span></a>
+        <p>Skippered yacht charters in the Mediterranean and along the Atlantic coast.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="fleet.html">The fleet</a></li>
+          <li><a href="enquire.html">Request a charter</a></li>
+          <li><a href="contact.html">Contact and questions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>hello@marina-charter.example</li>
+          <li>+31 (0)20 000 0000</li>
+          <li>Muiden, the Netherlands</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__demo">Concept demo by <a href="https://deeprblu.org">DeeprBlu Media</a>. Marina is a fictional business. The yachts, prices, availability and contact details are samples, and nothing on this site is sent or stored. <a href="https://deeprblu.org/contact.html?ref=marina-demo">Want a website like this for your business?</a></p>
+  </div>
+</footer>
+<script src="js/marina.js"></script>
+</body>
+</html>
