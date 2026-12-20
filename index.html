@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <base href="https://deeprblu.org/" />
-  <!-- LOCAL PREVIEW ONLY. Do not upload this file. -->
-  <script>try{var q=new URLSearchParams(location.search).get('lang');if(!/^(en|nl|fr|de)$/.test(q))q='en';sessionStorage.setItem('deeprblu-lang',q);}catch(e){}</script>
+  <script>try{sessionStorage.setItem('deeprblu-lang','en');}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -292,39 +290,5 @@
   <script src="main.js"></script>
   <script src="region.js"></script>
   <script src="lang.js"></script>
-<script>
-/* LOCAL PREVIEW ONLY (do not upload). Keeps Home and Portfolio inside this preview and makes the language
-   switcher work in one tab. Other pages open your live site in a new tab. */
-(function () {
-  var HOST = 'https://deeprblu.org';
-  function cur() { try { return sessionStorage.getItem('deeprblu-lang') || 'en'; } catch (e) { return 'en'; } }
-  function stop(e) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
-  function localUrl(name, l, frag) { return new URL(name, location.href).href.split('#')[0].split('?')[0] + '?lang=' + l + (frag || ''); }
-  function langPick(e) {
-    var t = e.target; if (!t || !t.closest) return null;
-    if (!t.closest('[class*="lang"], [id*="lang"], [data-lang]')) return null;
-    var d = t.closest('[data-lang]'); if (d && /^(en|nl|fr|de)$/.test(d.getAttribute('data-lang'))) return d.getAttribute('data-lang');
-    var a = t.closest('a[href]');
-    if (a) { var m = (a.getAttribute('href') || '').match(/(?:^|\/)(nl|fr|de)(?:\/|$)/); return m ? m[1] : 'en'; }
-    return null;
-  }
-  document.addEventListener('click', function (e) {
-    var id = langPick(e);
-    if (id) { stop(e); location.search = '?lang=' + id; return; }
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
-    if (a.target === '_blank') return;
-    var h = a.getAttribute('href'); if (!h || h.charAt(0) !== '/' || h.charAt(1) === '/') return;
-    var m = h.match(/^([^#?]*)(#.*)?$/), path = m[1].replace(/\/+$/, '') || '/', frag = m[2] || '', l = cur();
-    stop(e);
-    if (path === '/') location.href = localUrl('index.html', l, frag);
-    else if (path === '/portfolio') location.href = localUrl('portfolio.html', l, frag);
-    else window.open(HOST + (l === 'en' || path.indexOf('/demos/') === 0 ? '' : '/' + l) + h, '_blank');
-  }, true);
-  document.addEventListener('change', function (e) {
-    var s = e.target;
-    if (s && s.tagName === 'SELECT' && s.closest && s.closest('[class*="lang"], [id*="lang"]') && /^(en|nl|fr|de)$/.test(s.value)) { stop(e); location.search = '?lang=' + s.value; }
-  }, true);
-})();
-</script>
 </body>
 </html>
