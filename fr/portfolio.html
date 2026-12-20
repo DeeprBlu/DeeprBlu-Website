@@ -142,6 +142,77 @@
           </div>
         </div>
 
+        <!-- MARINA CONCEPT DEMO CARD. Sits third (before New Yorkers Coffee). Uses the same data-i18n system as the other cards. -->
+        <div class="portfolio-card portfolio-card--live" id="marina-demo">
+          <a href="/demos/marina/" target="_blank" rel="noopener" class="portfolio-thumb-link">
+            <div class="portfolio-thumb portfolio-thumb--screenshot">
+              <img src="/marina-preview.jpg" alt="Marina yacht charter concept website" data-i18n="portfolio_marina_alt" data-i18n-attr="alt" width="800" height="500" loading="lazy" />
+              <span data-i18n="portfolio_marina_badge" style="position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;display:inline-flex;align-items:center;max-width:calc(100% - 24px);padding:6px 12px;border-radius:999px;background:#0072D6;color:#fff;font-family:var(--font-display,inherit);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;box-shadow:0 2px 10px rgba(0,50,120,.35);">Interactive Preview</span>
+              <div class="portfolio-thumb-overlay">
+                <span class="portfolio-visit-btn" data-i18n="portfolio_marina_visit">View Demo ↗</span>
+              </div>
+            </div>
+          </a>
+          <div class="portfolio-info">
+            <div class="portfolio-meta" style="flex-wrap:wrap;">
+              <span class="portfolio-tag" data-i18n="portfolio_marina_tag">Web Design</span>
+              <span class="portfolio-status portfolio-status--live" data-i18n="portfolio_marina_status">Concept Demo</span>
+            </div>
+            <div class="portfolio-meta portfolio-meta--location">
+              <span class="portfolio-location" data-i18n="portfolio_marina_loc">🇳🇱 Muiden, Netherlands</span>
+            </div>
+            <h3>Marina</h3>
+            <p class="portfolio-desc" data-i18n="portfolio_marina_desc">A fictional yacht charter for the Mediterranean and Atlantic, built as a five-page concept with a fleet filter, availability calendars and a three-step enquiry form. Click through the whole site.</p>
+            <div class="portfolio-category-tags">
+              <span class="portfolio-category-tag" data-i18n="portfolio_marina_cat1">Yacht Charter</span>
+              <span class="portfolio-category-tag" data-i18n="portfolio_marina_cat2">Travel &amp; Leisure</span>
+              <span class="portfolio-category-tag" data-i18n="portfolio_marina_cat3">Muiden</span>
+            </div>
+            <a href="/demos/marina/" target="_blank" rel="noopener" class="portfolio-link" data-i18n="portfolio_marina_link" style="display:inline-flex;align-items:center;min-height:44px;">Open the demo ↗</a>
+          </div>
+        </div>
+        <script>
+        /* Marina card translations (EN / NL / FR / DE).
+           1) They are registered in the site's own TRANSLATIONS object, so lang.js translates the card
+              like every other card, on page load and when the language is switched.
+           2) Safety net: if that is not possible for any reason, this script sets the text itself. */
+        (function () {
+          var P = 'portfolio_marina_';
+          var T = {
+            en: { badge: "Interactive Preview", visit: "View Demo ↗", tag: "Web Design", status: "Concept Demo", loc: "🇳🇱 Muiden, Netherlands", desc: "A fictional yacht charter for the Mediterranean and Atlantic, built as a five-page concept with a fleet filter, availability calendars and a three-step enquiry form. Click through the whole site.", cat1: "Yacht Charter", cat2: "Travel &amp; Leisure", cat3: "Muiden", link: "Open the demo ↗", alt: "Marina yacht charter concept website" },
+            nl: { badge: "Interactieve preview", visit: "Bekijk Demo ↗", tag: "Webdesign", status: "Concept-demo", loc: "🇳🇱 Muiden, Nederland", desc: "Een fictief jachtcharterbedrijf voor de Middellandse Zee en de Atlantische Oceaan, gebouwd als conceptwebsite van vijf pagina’s met een vlootfilter, beschikbaarheidskalenders en een aanvraagformulier in drie stappen. Klik door de hele site. De demo is in het Engels.", cat1: "Jachtcharter", cat2: "Reizen &amp; Vrije tijd", cat3: "Muiden", link: "Open de demo ↗", alt: "Marina jachtcharter conceptwebsite" },
+            fr: { badge: "Aperçu interactif", visit: "Voir la Démo ↗", tag: "Web Design", status: "Démo concept", loc: "🇳🇱 Muiden, Pays-Bas", desc: "Une société fictive de location de yachts pour la Méditerranée et l’Atlantique, conçue comme un site concept de cinq pages avec un filtre de flotte, des calendriers de disponibilité et un formulaire de demande en trois étapes. Parcourez tout le site. La démo est en anglais.", cat1: "Location de yachts", cat2: "Voyage &amp; Loisirs", cat3: "Muiden", link: "Ouvrir la démo ↗", alt: "Site concept Marina, location de yachts" },
+            de: { badge: "Interaktive Vorschau", visit: "Demo ansehen ↗", tag: "Webdesign", status: "Konzept-Demo", loc: "🇳🇱 Muiden, Niederlande", desc: "Ein fiktiver Yachtcharter für das Mittelmeer und den Atlantik, umgesetzt als Konzeptwebsite mit fünf Seiten, Flottenfilter, Verfügbarkeitskalendern und einem dreistufigen Anfrageformular. Klicken Sie sich durch die gesamte Website. Die Demo ist auf Englisch.", cat1: "Yachtcharter", cat2: "Reisen &amp; Freizeit", cat3: "Muiden", link: "Demo öffnen ↗", alt: "Marina Yachtcharter Konzeptwebsite" }
+          };
+          function lang() { try { return sessionStorage.getItem('deeprblu-lang') || 'en'; } catch (e) { return 'en'; } }
+          function register() {
+            try {
+              if (typeof TRANSLATIONS === 'undefined') return;
+              for (var l in T) {
+                if (!TRANSLATIONS[l]) continue;
+                for (var key in T[l]) { if (!TRANSLATIONS[l][P + key]) TRANSLATIONS[l][P + key] = T[l][key]; }
+              }
+            } catch (e) {}
+          }
+          function sync() {
+            var d = T[lang()] || T.en;
+            var els = document.querySelectorAll('#marina-demo [data-i18n^="' + P + '"]');
+            for (var i = 0; i < els.length; i++) {
+              var key = els[i].getAttribute('data-i18n').slice(P.length);
+              var v = d[key] || T.en[key];
+              if (!v) continue;
+              if (els[i].getAttribute('data-i18n-attr') === 'alt') { if (els[i].alt !== v) els[i].alt = v; }
+              else if (els[i].innerHTML !== v) { els[i].innerHTML = v; }
+            }
+          }
+          function run() { register(); sync(); }
+          document.addEventListener('DOMContentLoaded', run);
+          window.addEventListener('load', run);
+          document.addEventListener('click', function () { setTimeout(run, 80); });
+        })();
+        </script>
+
+
         <div class="portfolio-card portfolio-card--live">
           <div class="portfolio-thumb portfolio-thumb--screenshot portfolio-thumb--no-hover">
             <img src="../newyorkerscoffeepreview.jpg" alt="New Yorkers Coffee website" loading="lazy" />
